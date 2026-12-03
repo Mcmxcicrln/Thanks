@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#080510">
+    <meta name="description" content="THANKS.exe — Uma homenagem interativa e personalizada dos alunos de ADS FMU aos seus professores.">
+    <title>THANKS.exe | Homenagem ADS FMU</title>
+
+    <!-- Tipografia moderna com fallback elegante offline -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main id="app">
+        <!-- Fundo espacial com partículas interativas -->
+        <canvas id="particles" aria-hidden="true"></canvas>
+
+        <!-- Fundo orbital atmosférico (Imagem 2) para a cena da homenagem -->
+        <div id="orbital-bg" aria-hidden="true">
+            <img src="assets/notebook-orbital.jpg" alt="" class="orbital-bg-img">
+            <div class="orbital-bg-overlay"></div>
+        </div>
+
+        <!-- Iluminação ambiente -->
+        <div class="ambient-glow" aria-hidden="true"></div>
+
+        <!-- Barra de prévia (exibida automaticamente apenas quando aberta sem ?id= na URL) -->
+        <header id="preview-bar" class="preview-bar" hidden>
+            <div class="preview-bar-inner">
+                <span class="preview-label">Modo Prévia:</span>
+                <div id="preview-pills" class="preview-pills" role="group" aria-label="Selecionar professor"></div>
+                <button id="btn-copiar-link" class="btn-copy-link" type="button" title="Copiar link personalizado">
+                    📋 Copiar link
+                </button>
+            </div>
+        </header>
+
+        <!-- ================================================
+             CENA 1: INTRODUÇÃO CINEMATOGRÁFICA
+        ================================================ -->
+        <section id="cena-intro" class="scene active" aria-label="Introdução">
+            <div class="intro-content">
+                <p class="eyebrow" id="intro-eyebrow">A MESSAGE FROM ADS • FMU</p>
+
+                <h1 class="intro-title">
+                    Obrigado por fazer<br>
+                    parte do nosso <span>código</span>.
+                </h1>
+
+                <p class="intro-subtitle">
+                    Algumas pessoas deixam marcas que nenhuma linha de código consegue apagar.
+                </p>
+
+                <div class="intro-controls">
+                    <div class="intro-timer-track" aria-hidden="true">
+                        <div class="intro-timer-fill" id="intro-timer-fill"></div>
+                    </div>
+                    <button id="btn-pular" class="btn-ghost" type="button">
+                        Continuar agora →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================
+             CENA 2: VITRINE INTERATIVA DO NOTEBOOK (IMAGEM 1)
+        ================================================ -->
+        <section id="cena-vitrine" class="scene" aria-label="Vitrine animada" hidden>
+            <div class="vitrine-wrapper">
+                <div class="vitrine-header">
+                    <span class="chip-status">THANKS.exe • PROJEÇÃO HOLOGRÁFICA</span>
+                    <p class="vitrine-hint" id="vitrine-hint">
+                        Toque ou mova sobre a vitrine para interagir
+                    </p>
+                </div>
+
+                <!-- Palco 3D com a imagem animada -->
+                <div class="vitrine-stage" id="vitrine-stage">
+                    <div class="vitrine-card" id="vitrine-card">
+                        <div class="vitrine-aura" aria-hidden="true"></div>
+
+                        <div class="vitrine-frame">
+                            <img
+                                src="assets/notebook-vitrine.webp"
+                                alt="Notebook futurista flutuando dentro de uma vitrine iluminada"
+                                class="vitrine-img"
+                                draggable="false"
+                            >
+                            <!-- Feixe de luz animado sobre a vitrine -->
+                            <div class="vitrine-sweep" aria-hidden="true"></div>
+                            <!-- Partículas de energia subindo -->
+                            <div class="vitrine-sparks" aria-hidden="true">
+                                <span></span><span></span><span></span>
+                                <span></span><span></span><span></span>
+                            </div>
+                        </div>
+
+                        <!-- Terminal holográfico projetado sobre o notebook -->
+                        <div class="hologram-terminal" id="hologram-terminal">
+                            <div class="terminal-bar">
+                                <span class="terminal-title">THANKS.exe</span>
+                                <span class="terminal-dots" aria-hidden="true">
+                                    <i></i><i></i><i></i>
+                                </span>
+                            </div>
+                            <pre class="terminal-body" id="terminal-code" aria-live="polite"></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="vitrine-actions">
+                    <button id="btn-abrir-homenagem" class="btn-primary btn-glow" type="button">
+                        Abrir homenagem personalizada ↗
+                    </button>
+                    <button id="btn-rever-intro" class="btn-ghost" type="button">
+                        ↻ Rever introdução
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================
+             CENA 3: HOMENAGEM PERSONALIZADA DO PROFESSOR
+        ================================================ -->
+        <section id="cena-homenagem" class="scene" aria-label="Homenagem personalizada" hidden>
+            <!-- Anéis orbitais animados ao redor do card -->
+            <div class="orbital-rings" aria-hidden="true">
+                <div class="ring ring-1"></div>
+                <div class="ring ring-2"></div>
+            </div>
+
+            <article class="tribute-card" id="tribute-card">
+                <div class="card-top">
+                    <div class="avatar-orbit" aria-hidden="true">
+                        <div class="orbit-spinner"></div>
+                        <span id="prof-iniciais">AD</span>
+                    </div>
+
+                    <div class="card-identity">
+                        <span class="chip-status chip-mint">✓ MENSAGEM DESCRIPTOGRAFADA</span>
+                        <h2 id="prof-nome">Professor(a)</h2>
+                        <p class="prof-curso">Análise e Desenvolvimento de Sistemas • FMU</p>
+                    </div>
+                </div>
+
+                <div class="card-grid">
+                    <div class="card-section">
+                        <h3 class="section-label">// DISCIPLINAS MINISTRADAS</h3>
+                        <div id="prof-disciplinas" class="tags-grid"></div>
+                    </div>
+
+                    <div class="card-section">
+                        <h3 class="section-label">// O QUE ADMIRAMOS EM VOCÊ</h3>
+                        <div id="prof-caracteristicas" class="traits-grid"></div>
+                    </div>
+                </div>
+
+                <blockquote class="card-quote">
+                    <span class="quote-mark" aria-hidden="true">“</span>
+                    <p id="prof-mensagem" class="quote-main"></p>
+                    <p id="prof-nota" class="quote-sub"></p>
+                    <footer class="quote-author">— Turma de ADS • FMU</footer>
+                </blockquote>
+
+                <div class="compile-area">
+                    <div id="compile-progress-wrap" class="compile-progress-wrap" hidden>
+                        <div class="compile-track">
+                            <div id="compile-bar" class="compile-bar"></div>
+                        </div>
+                        <span id="compile-status-text" class="compile-status-text">Compilando gratidão... 0%</span>
+                    </div>
+
+                    <button id="btn-compilar" class="btn-primary btn-glow" type="button">
+                        ✨ Executar THANKS.exe
+                    </button>
+
+                    <p id="compile-reward" class="compile-reward" hidden>
+                        ♥ Gratidão compilada com sucesso! Seu legado vive em cada sistema que construirmos.
+                    </p>
+                </div>
+
+                <div class="card-footer">
+                    <button id="btn-voltar-vitrine" class="btn-ghost" type="button">
+                        ← Voltar ao notebook
+                    </button>
+                    <button id="btn-rever-tudo" class="btn-ghost" type="button">
+                        ↻ Rever animação
+                    </button>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <!-- Carrega primeiro os dados dos professores e depois a lógica interativa -->
+    <script src="professores.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
